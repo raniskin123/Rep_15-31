@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Broken Access Files — исправлено</title>
+<style>body{font-family:system-ui;margin:0;background:#f8f9fa}.container{max-width:900px;margin:0 auto;padding:20px}</style></head>
+<body><div class="container"><h1>Broken Access Files — исправлено</h1>
+<p>Скачать можно только файл, у которого <code>owner == request.user</code>.</p>
+{% if user.is_authenticated %}<ul>{% for f in files %}<li><a href="/download/{{ f.id }}/">{{ f.content.name }}</a></li>{% empty %}<li>У пользователя нет файлов.</li>{% endfor %}</ul>{% else %}<p>Для скачивания файлов нужно войти.</p>{% endif %}
+</div></body></html>
